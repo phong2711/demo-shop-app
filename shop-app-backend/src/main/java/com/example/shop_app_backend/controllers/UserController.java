@@ -3,6 +3,7 @@ package com.example.shop_app_backend.controllers;
 import com.example.shop_app_backend.dtos.UserDTO;
 import com.example.shop_app_backend.dtos.UserLoginDTO;
 import com.example.shop_app_backend.models.User;
+import com.example.shop_app_backend.responses.LoginResponse;
 import com.example.shop_app_backend.services.IUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -46,14 +47,20 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(
+    public ResponseEntity<LoginResponse> login(
             @Valid @RequestBody UserLoginDTO userLoginDTO) {
         try {
             String token = userService.login(userLoginDTO.getPhoneNumber(), userLoginDTO.getPassword());
             // Trả về token trong response
-            return ResponseEntity.ok(token);
+            return ResponseEntity.ok(LoginResponse.builder()
+                            .message("ok")
+                            .token(token)
+                    .build());
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(LoginResponse.builder()
+                            .message(e.getMessage())
+                            .token("")
+                    .build());
         }
     }
 }
