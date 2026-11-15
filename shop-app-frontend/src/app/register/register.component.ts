@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { UserService } from '../services/user.register';
 
 @Component({
   selector: 'app-register',
@@ -18,7 +18,7 @@ export class RegisterComponent {
   address: string;
   isAccepted: boolean;
 
-  constructor(private http: HttpClient, private router: Router) {
+  constructor(private router: Router, private userService: UserService) {
     this.phoneNumber = '090';
     this.password = '12345';
     this.retypePassword = '12345';
@@ -68,8 +68,6 @@ export class RegisterComponent {
       return;
     }
 
-    const apiUrl = 'http://localhost:8088/api/v1/users/register';
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const registerData = {
       "fullname": this.fullName,
       "phone_number": this.phoneNumber,
@@ -82,7 +80,7 @@ export class RegisterComponent {
       "role_id": 2
     };
 
-    this.http.post(apiUrl, registerData, { headers }).subscribe({
+    this.userService.registerUser(registerData).subscribe({
       next: (response: any) => {
         debugger;
         this.router.navigate(['/login']);
