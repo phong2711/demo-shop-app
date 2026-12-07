@@ -1,5 +1,6 @@
 package com.example.shop_app_backend.controllers;
 
+import com.example.shop_app_backend.components.LocalizationUtils;
 import com.example.shop_app_backend.dtos.CategoryDTO;
 import com.example.shop_app_backend.models.Category;
 import com.example.shop_app_backend.services.ICategoryService;
@@ -19,6 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CategoryController {
     private final ICategoryService categoryService;
+//    private final LocalizationUtils localizationUtils;
 
     @GetMapping("") // http://localhost:8088/api/v1/categories?page=1&limit=10
     public ResponseEntity<List<Category>> getAllCategories(

@@ -1,6 +1,6 @@
 package com.example.shop_app_backend.services;
 
-import com.example.shop_app_backend.components.JwtTokenUtil;
+import com.example.shop_app_backend.components.JwtTokenUtils;
 import com.example.shop_app_backend.dtos.UserDTO;
 import com.example.shop_app_backend.exceptions.DataNotFoundException;
 import com.example.shop_app_backend.exceptions.PermissionDenyException;
@@ -25,7 +25,7 @@ public class UserService implements IUserService{
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    private final JwtTokenUtil jwtTokenUtil;
+    private final JwtTokenUtils jwtTokenUtils;
 
 
     @Override
@@ -86,6 +86,6 @@ public class UserService implements IUserService{
 
         // authenticate with Java Spring security
         authenticationManager.authenticate(authenticationToken);
-        return jwtTokenUtil.generateToken(existingUser);
+        return jwtTokenUtils.generateToken(existingUser);
     }
 }
